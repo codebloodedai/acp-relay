@@ -1,0 +1,12 @@
+{
+  "name": "acp-relay",
+  "version": "0.1.0",
+  "description": "Markdown handoff preview from an acp-pulse note plus git stats, optionally sent to an ACP v1 agent",
+  "license": "MIT",
+  "author": "CodeBloodedAI",
+  "type": "commonjs",
+  "bin": { "acp-relay": "relay.cjs" },
+  "files": ["relay.cjs", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test.cjs" }
+}
