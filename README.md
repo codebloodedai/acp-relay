@@ -1,8 +1,22 @@
 # acp-relay
 
-Write a Markdown handoff checkpoint built from your goal, an optional [acp-pulse](../acp-pulse) note and git stats. Relay can also hand that checkpoint straight to a fresh ACP v1 agent.
+Write a Markdown handoff checkpoint built from your goal, an optional [acp-pulse](https://github.com/codebloodedai/acp-pulse) note and git stats. Relay can also hand that checkpoint straight to a fresh ACP v1 agent.
 
 Node 20+, CommonJS, builtins only. It never uses a shell and works on Windows.
+
+
+**Experimental** · Tested with simulated ACP agents on Windows with Node 26.15. Live agent compatibility is unverified.
+
+## Local setup
+
+With Node.js 20 or newer, run these commands in a terminal.
+
+~~~sh
+git clone https://github.com/codebloodedai/acp-relay.git
+cd acp-relay
+npm test
+npm link
+~~~
 
 ## Usage
 
