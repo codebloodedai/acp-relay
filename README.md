@@ -1,9 +1,16 @@
-# acp-relay
+# ACP Relay
 
-Write a Markdown handoff checkpoint built from your goal, an optional [acp-pulse](https://github.com/codebloodedai/acp-pulse) note and git stats. Relay can also hand that checkpoint straight to a fresh ACP v1 agent.
+Preview a Markdown handoff for an Agent Client Protocol (ACP) agent. Relay combines a goal, a next step, Git statistics and optional [ACP Pulse](https://github.com/codebloodedai/acp-pulse) metadata.
 
-Node 20+, CommonJS, builtins only. It never uses a shell and works on Windows.
+## Preview a handoff locally
 
+Run this in a checkout with Node.js 20 or newer. The command prints Markdown to the terminal and starts no agent. Review the goal, next step and branch name before sharing the result.
+
+```sh
+node relay.cjs --goal "Document the import format" --next "Add a sample CSV"
+```
+
+Use `--pulse note.md` to include selected fields from a Pulse note. Sending requires the explicit `--send` option and an executable.
 
 **Experimental** · Tested with simulated ACP agents on Windows with Node 26.15. Live agent compatibility is unverified.
 
@@ -46,7 +53,7 @@ acp-relay --goal "..." --pulse notes/agent-a.md --timeout 300000 --send -- my-ag
 
 Relay runs `initialize` (protocol v1, with no fs/terminal capabilities), then `session/new`, then `session/prompt` with the preview. Agent message chunks stream to stdout.
 
-- **Permission requests are always denied** (`reject_once`, or `cancelled` if the agent offers no reject option).
+- **Permission requests are always denied** (`reject_once` first, then `reject_always`, or `cancelled` when neither exists).
 - Any other request from the agent gets a `-32601` error.
 - When the prompt finishes, Relay closes the agent's stdin and kills it if it hasn't exited within 1.5 s.
 - On timeout, Relay sends `session/cancel`, stops the agent and exits with 124.

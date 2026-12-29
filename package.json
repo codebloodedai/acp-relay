@@ -1,12 +1,40 @@
 {
   "name": "acp-relay",
   "version": "0.1.0",
-  "description": "Markdown handoff preview from an acp-pulse note plus git stats, optionally sent to an ACP v1 agent",
+  "description": "Preview a Markdown handoff with a goal, Git changes and optional Pulse metadata. Send it to an Agent Client Protocol agent on request.",
   "license": "MIT",
   "author": "CodeBloodedAI",
   "type": "commonjs",
-  "bin": { "acp-relay": "relay.cjs" },
-  "files": ["relay.cjs", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test test.cjs" }
+  "bin": {
+    "acp-relay": "relay.cjs"
+  },
+  "files": [
+    "relay.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test.cjs"
+  },
+  "keywords": [
+    "agent-client-protocol",
+    "acp",
+    "ai-agents",
+    "nodejs",
+    "cli",
+    "markdown",
+    "git",
+    "developer-tools",
+    "agent-handoff"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codebloodedai/acp-relay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codebloodedai/acp-relay/issues"
+  }
 }
